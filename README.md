@@ -382,6 +382,27 @@ python3 experiments/compare_posttraining.py \
 
 test 不生成 `metrics.json` 和 `per_query.csv`。
 
+### 已有实验结果目录
+
+本次实验结果使用以下目录。每个目录均包含 `results.jsonl`、`run_info.json`、`run_summary.json` 和 `traces/`；train/dev 目录还包含评测结果。
+
+| 目录 | 数据划分 | 内容 |
+|---|---|---|
+| `output/qwen_bailian_ltr_v1_test/` | test，50 题 | 百炼＋Pairwise LTR 最终测试运行 |
+| `output/qwen_bailian_ltr_v1_dev/` | dev，50 题 | 百炼＋Pairwise LTR 验证集运行与评测 |
+| `output/qwen25_base_ltr_v1_dev/` | dev，50 题 | Qwen2.5-1.5B 基座模型对照 |
+| `output/qwen25_lora_v1_dev/` | dev，50 题 | Qwen2.5-1.5B＋LoRA 对照 |
+| `output/qwen_bailian_ltr_v1_train_teacher/` | train，100 题 | 教师轨迹与 SFT 数据来源 |
+
+最终 test 的主要文件路径为：
+
+```text
+output/qwen_bailian_ltr_v1_test/results.jsonl
+output/qwen_bailian_ltr_v1_test/run_info.json
+output/qwen_bailian_ltr_v1_test/run_summary.json
+output/qwen_bailian_ltr_v1_test/traces/
+```
+
 手动检查与评测：
 
 ```bash
